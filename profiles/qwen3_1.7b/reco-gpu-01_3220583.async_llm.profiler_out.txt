@@ -1,0 +1,56 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+              concurrent/futures/thread.py(90): _worker        35.58%       82.207s        40.00%       92.422s       46.211s             2  
+<built-in method get of _queue.SimpleQueue object at...        20.00%       46.211s        20.00%       46.211s       46.211s             1  
+                           asyncio/runners.py(118): run        19.95%       46.086s        20.00%       46.211s       46.211s             1  
+<built-in method poll of select.poll object at 0x7f0...        19.89%       45.959s        19.89%       45.959s     999.108ms            46  
+<built-in method get of _queue.SimpleQueue object at...         4.42%       10.213s         4.42%       10.213s        5.107s             2  
+                              selectors.py(415): select         0.11%     248.482ms         0.11%     248.482ms     248.482ms             1  
+               vllm/v1/metrics/loggers.py(1138): record         0.00%      11.346ms         0.01%      26.488ms     203.753us           130  
+                           asyncio/tasks.py(653): sleep         0.00%       7.607ms         0.00%       7.938ms      16.747us           474  
+<built-in method set_result of _asyncio.Future objec...         0.00%       4.181ms         0.00%       4.181ms       5.612us           745  
+                                 enum.py(1561): __and__         0.00%       4.035ms         0.00%       9.534ms       9.203us          1036  
+                    zmq/_future.py(670): _handle_events         0.00%       3.940ms         0.01%      20.099ms     155.806us           129  
+                      uvicorn/server.py(248): main_loop         0.00%       3.809ms         0.01%      16.826ms      36.498us           461  
+                   zmq/_future.py(470): _add_recv_event         0.00%       3.726ms         0.01%      14.219ms     109.376us           130  
+                              enum.py(1543): _get_value         0.00%       3.268ms         0.00%       4.900ms       1.215us          4032  
+vllm/v1/engine/output_processor.py(681): process_out...         0.00%       3.194ms         0.00%      11.297ms      88.261us           128  
+                      zmq/_future.py(586): _handle_recv         0.00%       3.126ms         0.01%      12.509ms      96.222us           130  
+       vllm/v1/engine/async_llm.py(849): output_handler         0.00%       2.925ms         0.02%      47.058ms     364.791us           129  
+asyncio/futures.py(313): _set_result_unless_cancelle...         0.00%       2.661ms         0.00%       6.682ms      14.097us           474  
+<built-in method decode of msgspec.msgpack.Decoder o...         0.00%       2.285ms         0.00%       2.375ms      18.271us           130  
+                                 enum.py(720): __call__         0.00%       2.261ms         0.00%       3.475ms       1.669us          2082  
+                         <built-in function isinstance>         0.00%       2.242ms         0.00%       2.292ms       0.321us          7131  
+                   prometheus_client/values.py(27): inc         0.00%       2.067ms         0.00%       2.466ms       1.338us          1843  
+               zmq/sugar/socket.py(785): recv_multipart         0.00%       1.912ms         0.00%       2.095ms      16.118us           130  
+              prometheus_client/metrics.py(138): labels         0.00%       1.912ms         0.00%       2.574ms      18.652us           138  
+                           asyncio/tasks.py(665): sleep         0.00%       1.865ms         0.00%       1.865ms       3.935us           474  
+<built-in method step of tokenizers.decoders.DecodeS...         0.00%       1.864ms         0.00%       1.864ms      14.564us           128  
+vllm/v1/engine/core_client.py(1174): process_outputs...         0.00%       1.863ms         0.01%      21.554ms     167.082us           129  
+                 prometheus_client/metrics.py(337): inc         0.00%       1.721ms         0.00%       4.834ms       3.750us          1289  
+                        uvicorn/server.py(251): on_tick         0.00%       1.475ms         0.00%       3.409ms       7.395us           461  
+prometheus_client/metrics.py(73): _raise_if_not_obse...         0.00%       1.423ms         0.00%       2.523ms       1.139us          2216  
+                 prometheus_client/metrics.py(460): set         0.00%       1.403ms         0.00%       3.466ms       5.332us           650  
+                          <frozen os>(709): __getitem__         0.00%       1.297ms         0.00%       2.368ms       4.393us           539  
+                                 enum.py(1128): __new__         0.00%       1.213ms         0.00%       1.213ms       0.583us          2082  
+      vllm/v1/metrics/stats.py(505): update_from_output         0.00%       1.165ms         0.00%       3.937ms      30.761us           128  
+       prometheus_client/metrics.py(67): _is_observable         0.00%       1.101ms         0.00%       1.101ms       0.496us          2220  
+              multiprocessing/connection.py(1122): wait         0.00%       1.094ms        19.89%       45.962s     999.178ms            46  
+                                  enum.py(1550): __or__         0.00%       1.035ms         0.00%       2.275ms       8.584us           265  
+                zmq/sugar/attrsettr.py(43): __getattr__         0.00%       1.011ms         0.00%       2.488ms      19.142us           130  
+             prometheus_client/metrics.py(667): observe         0.00%       1.000ms         0.00%       1.983ms       7.262us           273  
+                           uvicorn/server.py(90): serve         0.00%     967.600us         0.01%      18.711ms      40.587us           461  
+                           vllm/envs.py(1903): <lambda>         0.00%     953.934us         0.00%       4.425ms      17.021us           260  
+                         uvicorn/server.py(107): _serve         0.00%     917.710us         0.01%      17.743ms      38.489us           461  
+                    zmq/_future.py(704): _drop_io_state         0.00%     916.382us         0.00%       3.650ms      28.074us           130  
+        zmq/_future.py(682): _schedule_remaining_events         0.00%     909.188us         0.00%       2.188ms       5.638us           388  
+                   prometheus_client/values.py(31): set         0.00%     834.803us         0.00%       1.008ms       1.551us           650  
+<built-in method cancelled of _asyncio.Future object...         0.00%     811.115us         0.00%     811.115us       1.686us           481  
+                    <frozen _collections_abc>(804): get         0.00%     790.403us         0.00%       3.221ms       5.813us           554  
+                vllm/v1/metrics/loggers.py(217): record         0.00%     789.202us         0.00%       1.062ms       8.170us           130  
+              vllm/v1/engine/detokenizer.py(96): update         0.00%     784.410us         0.00%       3.156ms      24.655us           128  
+                            asyncio/queues.py(149): get         0.00%     704.399us         0.00%       1.062ms       8.173us           130  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 231.056s
+

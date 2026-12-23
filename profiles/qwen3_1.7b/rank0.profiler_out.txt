@@ -1,0 +1,107 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                   execute_context_0(0)_generation_1(1)         0.00%       0.000us         0.00%       0.000us       0.000us        1.640s        84.19%        1.640s      12.914ms           127  
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us        1.411s        72.41%        1.411s     130.654us         10796  
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us     359.790ms        18.47%     359.790ms     101.178us          3556  
+                                               aten::mm         0.00%      10.175ms         0.00%      13.571ms      56.545us     324.757ms        16.67%     324.896ms       1.354ms           240  
+                               kernel_unified_attention         0.00%       0.000us         0.00%       0.000us       0.000us      79.077ms         4.06%      79.077ms      22.064us          3584  
+                  execute_context_1(26)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us      61.071ms         3.13%      61.071ms      61.071ms             1  
+                        ## Call CompiledFxGraph None ##         0.00%       0.000us         0.00%       0.000us       0.000us      20.633ms         1.06%      20.633ms     711.497us            29  
+                  triton_red_fused_fused_add_rms_norm_2         0.00%       0.000us         0.00%       0.000us       0.000us      15.869ms         0.81%      15.869ms       4.428us          3584  
+                  triton_red_fused_fused_add_rms_norm_0         0.00%       0.000us         0.00%       0.000us       0.000us      14.510ms         0.74%      14.510ms       4.048us          3584  
+turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f...         0.00%       0.000us         0.00%       0.000us       0.000us      13.847ms         0.71%      13.847ms     164.847us            84  
+                                        reduce_segments         0.00%       0.000us         0.00%       0.000us       0.000us      13.153ms         0.68%      13.153ms       3.699us          3556  
+                                     triton_red_fused_3         0.00%       0.000us         0.00%       0.000us       0.000us      11.784ms         0.60%      11.784ms       3.410us          3456  
+                         reshape_and_cache_kernel_flash         0.00%       0.000us         0.00%       0.000us       0.000us       9.788ms         0.50%       9.788ms       2.731us          3584  
+                      triton_poi_fused_mul_silu_slice_1         0.00%       0.000us         0.00%       0.000us       0.000us       8.583ms         0.44%       8.583ms       2.395us          3584  
+                                  cudaStreamIsCapturing         0.00%       1.864ms         0.00%       1.864ms       1.303us       4.916ms         0.25%       4.916ms       3.438us          1430  
+                               cudaEventRecordWithFlags         0.00%       1.698ms         0.00%       1.698ms       2.180us       4.883ms         0.25%       4.883ms       6.269us           779  
+                                       cuLaunchKernelEx         0.00%      11.540ms         0.00%      11.540ms      11.959us       2.469ms         0.13%       2.469ms       2.559us           965  
+                                    cudaStreamWaitEvent         0.00%     380.890us         0.00%     380.890us       2.976us       2.447ms         0.13%       2.447ms      19.116us           128  
+                                            aten::index         0.00%       9.792ms         0.01%      16.605ms      43.241us       1.949ms         0.10%       1.949ms       5.075us           384  
+turing_fp16_s1688gemm_fp16_64x64_sliced1x4_ldg8_f2f_...         0.00%       0.000us         0.00%       0.000us       0.000us       1.398ms         0.07%       1.398ms      49.922us            28  
+                                           aten::argmax         0.00%       3.552ms         0.00%       5.085ms      39.729us     937.160us         0.05%     937.160us       7.322us           128  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us     937.160us         0.05%     937.160us       7.322us           128  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     921.741us         0.05%     921.741us       7.201us           128  
+                                  _gumbel_sample_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     883.922us         0.05%     883.922us       6.906us           128  
+                                            aten::copy_         0.00%       6.288ms         0.00%      13.435ms      17.247us     602.387us         0.03%     602.387us       0.773us           779  
+                                            aten::fill_         0.00%       6.817ms         0.00%      12.044ms      18.789us     592.053us         0.03%     592.053us       0.924us           641  
+         triton_red_fused__to_copy_embedding_rms_norm_0         0.00%       0.000us         0.00%       0.000us       0.000us     591.348us         0.03%     591.348us       4.620us           128  
+                            _gather_block_tables_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     574.260us         0.03%     574.260us       4.486us           128  
+                                    _post_update_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     573.401us         0.03%     573.401us       4.480us           128  
+                          _compute_slot_mappings_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     531.250us         0.03%     531.250us       4.150us           128  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     529.464us         0.03%     529.464us       4.136us           128  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     497.495us         0.03%     497.495us       3.887us           128  
+                    vllm::unified_attention_with_output         0.00%     245.250us         0.01%      16.669ms     595.326us     470.393us         0.02%     470.393us      16.800us            28  
+                   _get_num_sampled_and_rejected_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     468.056us         0.02%     468.056us       3.657us           128  
+               _combine_sampled_and_draft_tokens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     454.424us         0.02%     454.424us       3.550us           128  
+                                     triton_red_fused_1         0.00%       0.000us         0.00%       0.000us       0.000us     435.477us         0.02%     435.477us       3.402us           128  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     388.345us         0.02%     388.345us       1.517us           256  
+                                           aten::gather         0.00%       3.339ms         0.00%       4.893ms      38.225us     387.824us         0.02%     387.824us       3.030us           128  
+void at::native::_scatter_gather_elementwise_kernel<...         0.00%       0.000us         0.00%       0.000us       0.000us     387.824us         0.02%     387.824us       3.030us           128  
+                         Memcpy HtoD (Pinned -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us     313.719us         0.02%     313.719us       1.175us           267  
+                         Memcpy DtoH (Device -> Pinned)         0.00%       0.000us         0.00%       0.000us       0.000us     288.668us         0.01%     288.668us       1.128us           256  
+                                          memcpy32_post         0.00%       0.000us         0.00%       0.000us       0.000us     276.350us         0.01%     276.350us       2.176us           127  
+                           _prepare_pos_seq_lens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     259.546us         0.01%     259.546us       2.028us           128  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     203.708us         0.01%     203.708us       1.591us           128  
+                                           aten::arange         0.00%       2.442ms         0.00%      10.276ms      40.142us     188.858us         0.01%     377.716us       1.475us           256  
+void (anonymous namespace)::elementwise_kernel_with_...         0.00%       0.000us         0.00%       0.000us       0.000us     188.858us         0.01%     188.858us       1.475us           128  
+                                  Lazy Function Loading         0.00%     129.451us         0.00%     129.451us      64.726us     139.133us         0.01%     139.133us      69.567us             2  
+                      triton_poi_fused_mul_silu_slice_1         0.00%     272.338us         0.00%     943.988us      33.714us     111.132us         0.01%     111.132us       3.969us            28  
+                  triton_red_fused_fused_add_rms_norm_2         0.00%     278.554us         0.00%       1.111ms      39.686us     110.908us         0.01%     110.908us       3.961us            28  
+                  triton_red_fused_fused_add_rms_norm_0         0.00%     311.712us         0.00%       1.212ms      43.297us      90.782us         0.00%      90.782us       3.242us            28  
+                                     triton_red_fused_3         0.00%     266.764us         0.00%       1.111ms      41.139us      78.622us         0.00%      78.622us       2.912us            27  
+                          vllm::unified_kv_cache_update         0.00%     236.492us         0.00%       9.278ms     331.349us      62.048us         0.00%      62.048us       2.216us            28  
+                                    _apply_write_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      46.752us         0.00%      46.752us       3.896us            12  
+                                        Memset (Device)         0.00%       0.000us         0.00%       0.000us       0.000us      10.112us         0.00%      10.112us       0.361us            28  
+                                        cudaGraphLaunch         0.02%      62.575ms         0.02%      67.668ms     532.822us       8.190us         0.00%       8.190us       0.064us           127  
+                                   cudaEventSynchronize         0.45%        1.253s         0.45%        1.253s       9.789ms       4.576us         0.00%       4.576us       0.036us           128  
+                         _prepare_prefill_inputs_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       3.456us         0.00%       3.456us       3.456us             1  
+         triton_red_fused__to_copy_embedding_rms_norm_0         0.00%      15.855us         0.00%      76.741us      76.741us       3.008us         0.00%       3.008us       3.008us             1  
+                                     triton_red_fused_1         0.00%      14.651us         0.00%      63.130us      63.130us       2.784us         0.00%       2.784us       2.784us             1  
+                         threading.py(1032): _bootstrap         0.00%       4.039us       100.00%      277.368s       46.228s       0.000us         0.00%       0.000us       0.000us             6  
+                   threading.py(1075): _bootstrap_inner         0.00%       8.483us       100.00%      277.368s       46.228s       0.000us         0.00%       0.000us       0.000us             6  
+                                threading.py(1012): run         0.00%       6.056us        66.67%      184.912s       46.228s       0.000us         0.00%       0.000us       0.000us             4  
+                     vllm/v1/engine/utils.py(395): _run         0.00%       3.098us        16.67%       46.228s       46.228s       0.000us         0.00%       0.000us       0.000us             1  
+                                threading.py(655): wait         0.00%      16.791us        19.94%       55.295s       18.432s       0.000us         0.00%       0.000us       0.000us             3  
+                                threading.py(355): wait         0.00%     893.727us        16.67%       46.229s       23.114s       0.000us         0.00%       0.000us       0.000us             2  
+vllm/v1/engine/core.py(1968): process_output_sockets...         0.00%       3.380ms        16.67%       46.228s       46.228s       0.000us         0.00%       0.000us       0.000us             1  
+                                     queue.py(171): get         0.00%      19.628us         0.00%     963.991us     963.991us       0.000us         0.00%       0.000us       0.000us             1  
+    vllm/v1/engine/core.py(1888): process_input_sockets         0.00%     152.659us        16.67%       46.228s       46.228s       0.000us         0.00%       0.000us       0.000us             1  
+                           zmq/sugar/poll.py(106): poll        12.98%       36.016s        12.98%       36.016s       36.016s       0.000us         0.00%       0.000us       0.000us             1  
+                              tqdm/_monitor.py(69): run         0.00%     166.676us        33.33%       92.456s       46.228s       0.000us         0.00%       0.000us       0.000us             2  
+                                threading.py(359): wait         3.27%        9.066s         3.27%        9.067s        4.533s       0.000us         0.00%       0.000us       0.000us             2  
+     vllm/usage/usage_lib.py(173): _report_usage_worker         0.00%       2.005us        16.67%       46.228s       46.228s       0.000us         0.00%       0.000us       0.000us             1  
+vllm/usage/usage_lib.py(255): _report_continuous_usa...        16.67%       46.228s        16.67%       46.228s       46.228s       0.000us         0.00%       0.000us       0.000us             1  
+                                  <string>(1): <module>         0.00%       1.603us        16.67%       46.228s       46.228s       0.000us         0.00%     345.211ms     345.211ms             1  
+              multiprocessing/spawn.py(122): spawn_main         0.00%       2.108us        16.67%       46.228s       46.228s       0.000us         0.00%     345.211ms     345.211ms             1  
+                   multiprocessing/spawn.py(135): _main         0.00%       1.666us        16.67%       46.228s       46.228s       0.000us         0.00%     345.211ms     345.211ms             1  
+            multiprocessing/process.py(314): _bootstrap         0.00%       2.446us        16.67%       46.228s       46.228s       0.000us         0.00%     345.211ms     345.211ms             1  
+                   multiprocessing/process.py(108): run         0.00%       2.572us        16.67%       46.228s       46.228s       0.000us         0.00%     345.211ms     345.211ms             1  
+          vllm/v1/engine/core.py(1496): run_engine_core         0.00%       2.056us        16.67%       46.228s       46.228s       0.000us         0.00%     345.211ms     345.211ms             1  
+vllm/v1/fault_tolerance/engine_core_sentinel.py(178)...         0.00%       0.659us        16.67%       46.228s       46.228s       0.000us         0.00%     345.211ms     345.211ms             1  
+            vllm/v1/engine/core.py(1551): run_busy_loop         0.00%     776.343us        16.67%       46.228s       46.228s       0.000us         0.00%     345.211ms     345.211ms             1  
+     vllm/v1/engine/core.py(1589): _process_input_queue         0.00%      34.470us        12.99%       36.016s       36.016s       0.000us         0.00%       0.000us       0.000us             1  
+vllm/v1/engine/core.py(1700): _handle_client_request...         0.00%       2.297us         0.00%     694.301us     694.301us       0.000us         0.00%       0.000us       0.000us             1  
+vllm/v1/engine/core.py(1740): _invoke_utility_method...         0.00%      19.756us         0.00%     692.004us     692.004us       0.000us         0.00%       0.000us       0.000us             1  
+                 vllm/v1/engine/core.py(1695): <lambda>         0.00%       1.405us         0.00%     617.799us     617.799us       0.000us         0.00%       0.000us       0.000us             1  
+                   vllm/v1/engine/core.py(849): profile         0.00%       1.503us         0.00%     616.394us     616.394us       0.000us         0.00%       0.000us       0.000us             1  
+             vllm/v1/executor/abstract.py(304): profile         0.00%       1.868us         0.00%     614.891us     614.891us       0.000us         0.00%       0.000us       0.000us             1  
+vllm/v1/executor/uniproc_executor.py(103): collectiv...         0.00%       3.769us         0.00%     613.023us     613.023us       0.000us         0.00%       0.000us       0.000us             1  
+               vllm/v1/serial_utils.py(508): run_method         0.00%       8.137us         0.00%     601.553us     601.553us       0.000us         0.00%       0.000us       0.000us             1  
+            vllm/v1/worker/gpu_worker.py(1405): profile         0.00%       2.644us         0.00%     593.416us     593.416us       0.000us         0.00%       0.000us       0.000us             1  
+                   vllm/profiler/wrapper.py(128): start         0.00%       5.563us         0.00%     590.772us     590.772us       0.000us         0.00%       0.000us       0.000us             1  
+              vllm/profiler/wrapper.py(89): _call_start         0.00%       1.645us         0.00%     584.527us     584.527us       0.000us         0.00%       0.000us       0.000us             1  
+                  vllm/profiler/wrapper.py(389): _start         0.00%       5.137us         0.00%     582.882us     582.882us       0.000us         0.00%       0.000us       0.000us             1  
+                torch/profiler/profiler.py(1128): start         0.00%       2.297us         0.00%     547.709us     547.709us       0.000us         0.00%       0.000us       0.000us             1  
+      torch/profiler/profiler.py(1262): _transit_action         0.00%       3.387us         0.00%     545.412us     545.412us       0.000us         0.00%       0.000us       0.000us             1  
+           torch/profiler/profiler.py(342): start_trace         0.00%      35.301us         0.00%     542.025us     542.025us       0.000us         0.00%       0.000us       0.000us             1  
+          torch/autograd/profiler.py(414): _start_trace         0.00%     108.151us         0.00%     111.758us     111.758us       0.000us         0.00%       0.000us       0.000us             1  
+                    <built-in function perf_counter_ns>         0.00%       4.397us         0.00%       4.397us       2.198us       0.000us         0.00%       0.000us       0.000us             2  
+     torch/profiler/profiler.py(538): add_metadata_json         0.00%      18.168us         0.00%      27.661us       5.532us       0.000us         0.00%       0.000us       0.000us             5  
+<built-in method _add_metadata_json of pybind11_buil...         0.00%       9.493us         0.00%       9.493us       1.899us       0.000us         0.00%       0.000us       0.000us             5  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 277.368s
+Self CUDA time total: 1.948s
+
