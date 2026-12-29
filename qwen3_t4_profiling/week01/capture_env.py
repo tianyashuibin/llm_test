@@ -17,11 +17,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-DEFAULT_MODELS = [
-    "Qwen/Qwen3-1.7B",
-    "Qwen/Qwen3-1.7B-GPTQ-Int8",
-    "nytopop/Qwen3-1.7B.w8a8",
-]
+# Week01 main line starts from FP16 Qwen3-1.7B; add quantized repos later via
+# --models Qwen/Qwen3-1.7B-GPTQ-Int8 etc.
+DEFAULT_MODELS = ["Qwen/Qwen3-1.7B"]
 
 ENV_KEYS = [
     "CUDA_VISIBLE_DEVICES",
@@ -78,14 +76,18 @@ def model_manifest(repo_id):
     try:
         from huggingface_hub import snapshot_download
 
-        local_dir = snapshot_download(
-            repo_id,
-            allow_patterns=[
-                "config.json",
-                "generation_config.json",
-                "tokenizer_config.json",
-            ],
-        )
+        allow = [
+            "config.json",
+            "generation_config.json",
+            "tokenizer_config.json",
+        ]
+        try:
+            local_dir = snapshot_download(repo_id, allow_patterns=allow)
+        except Exception:
+            # Fall back to the existing local HF cache when offline.
+            local_dir = snapshot_download(
+                repo_id, allow_patterns=allow, local_files_only=True
+            )
         entry["snapshot_path"] = local_dir
         parts = Path(local_dir).parts
         if "snapshots" in parts:
