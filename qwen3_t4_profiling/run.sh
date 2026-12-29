@@ -4,7 +4,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 mode="${1:-baseline}"
 if (( $# )); then shift; fi
 mkdir -p results
-python_bin="${PYTHON_BIN:-python3}"
+python_bin="${PYTHON_BIN:-/home/miaohy/.venvs/vllm-cu130/bin/python}"
 
 # Model presets (same three variants as tmp.txt). The quantized ones are
 # profiled together by the quant-* modes below.

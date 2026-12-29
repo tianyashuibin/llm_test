@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 out_dir="../results/week01"
 mkdir -p "$out_dir"
-python_bin="${PYTHON_BIN:-python3}"
+python_bin="${PYTHON_BIN:-/home/miaohy/.venvs/vllm-cu130/bin/python}"
 
 mode="${1:-all}"
 if (( $# )); then shift; fi

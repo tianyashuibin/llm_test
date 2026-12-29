@@ -18,6 +18,8 @@
 
 ## 执行步骤（在 T4 机器上）
 
+默认使用 Python 环境 `/home/miaohy/.venvs/vllm-cu130/bin/python`（可用 `PYTHON_BIN` 覆盖）；`benchmark_online.py` 依赖 `transformers`，也请用该环境运行。
+
 ```bash
 cd qwen3_t4_profiling/week01
 
