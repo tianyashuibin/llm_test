@@ -14,6 +14,8 @@
 | `MEASUREMENT_SPEC.md` | 测量口径说明（哪些是 profiler 数字、哪些是真实延迟） |
 | `tests/test_week01.py` | 本地单元测试（不需要 GPU） |
 
+基线结果记录见 [../analysis/week01_baseline.md](../analysis/week01_baseline.md)。
+
 输出默认写入 `../results/week01/`（`results/` 已在 `.gitignore` 中；需要提交时单独保留 `env.json` 和口径说明）。
 
 ## 执行步骤（在 T4 机器上）
@@ -42,11 +44,11 @@ bash run_week01.sh online
 
 ## 交付物清单
 
-- [ ] 环境清单：`results/week01/env.json`（含 GPU/驱动/CUDA/torch/vLLM 版本、模型 revision、量化配置；attention backend = TRITON_ATTN（T4 计算能力 7.5，FA2 不可用；启动日志补记））
-- [ ] 离线基线脚本：`benchmark_offline.py`，输出 `offline_fp16_b1.json` + `.csv`（逐轮原始数据）
-- [ ] 在线 streaming 脚本：`benchmark_online.py`，输出 `online_fp16_c1.json` + `.csv`
-- [ ] 测量口径说明：`MEASUREMENT_SPEC.md`
-- [ ] 稳定性记录：同一配置 20 轮的中位数、P95、min/max，及剩余波动来源（温度/时钟/其他负载）
+- [x] 环境清单：`results/week01/env.json`（含 GPU/驱动/CUDA/torch/vLLM 版本、模型 revision、量化配置；attention backend = TRITON_ATTN（T4 计算能力 7.5，FA2 不可用；启动日志补记））
+- [x] 离线基线脚本：`benchmark_offline.py`，输出 `offline_fp16_b1.json` + `.csv`（逐轮原始数据）
+- [x] 在线 streaming 脚本：`benchmark_online.py`，输出 `online_fp16_c1.json` + `.csv`
+- [x] 测量口径说明：`MEASUREMENT_SPEC.md`
+- [x] 稳定性记录：同一配置 20 轮的中位数、P95、min/max，及剩余波动来源（温度/时钟/其他负载）
 
 ## 通过条件
 

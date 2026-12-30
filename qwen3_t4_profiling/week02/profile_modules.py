@@ -1,0 +1,156 @@
+"""Offline vLLM single request with NVTX ranges around model modules.
+
+Run under nsys with CUDA profiler capture, e.g.:
+
+    nsys profile --trace=cuda,nvtx --sample=none \
+        --capture-range=cudaProfilerApi --capture-range-end=stop \
+        --force-overwrite=true --output=../results/week02/modules_fp16 \
+        /home/miaohy/.venvs/vllm-cu130/bin/python profile_modules.py \
+        --output ../results/week02/modules_fp16.json
+
+The NVTX labels aggregate across layers (e.g. "self_attn.q_proj",
+"mlp.gate_proj", "lm_head") so nsys_timeline.py can sum kernel time per
+module category. Hooks only work in eager mode; with --cuda-graphs the
+replayed graph does not call Python hooks per module.
+"""
+
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+# Reuse week01's exact prompt builder so inputs match the baseline.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "week01"))
+from common import build_prompt_ids  # noqa: E402
+
+
+def module_label(name):
+    """Map a vLLM/Qwen3 module path to an aggregated NVTX label."""
+    if name == "lm_head":
+        return "lm_head"
+    if name == "model.embed_tokens":
+        return "embed_tokens"
+    parts = name.split(".")
+    if len(parts) >= 2 and parts[0] == "model" and parts[1] == "layers":
+        # model.layers.<i>.<rest...>
+        rest = parts[3:]
+        if rest:
+            return ".".join(rest)
+    return name
+
+
+def instrument_modules(llm):
+    """Attach NVTX push/pop hooks to Linear/Embedding modules."""
+    import torch
+    from torch import nn
+
+    labels = {}
+    hooks = []
+    for name, module in llm.llm_engine.model_executor.driver_worker.model_runner.model.named_modules():
+        if not isinstance(module, (nn.Linear, nn.Embedding)):
+            continue
+        label = module_label(name)
+
+        def pre_hook(_module, _inputs, _label=label):
+            torch.cuda.nvtx.range_push(_label)
+
+        def post_hook(_module, _inputs, _output, _label=label):
+            torch.cuda.nvtx.range_pop()
+
+        hooks.append(module.register_forward_pre_hook(pre_hook))
+        hooks.append(module.register_forward_hook(post_hook))
+        labels[label] = labels.get(label, 0) + 1
+    return labels, hooks
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", default="Qwen/Qwen3-1.7B")
+    parser.add_argument("--input-tokens", type=int, default=256)
+    parser.add_argument("--output-tokens", type=int, default=128)
+    parser.add_argument("--warmup", type=int, default=3)
+    parser.add_argument("--max-model-len", type=int, default=1024)
+    parser.add_argument("--gpu-memory-utilization", type=float, default=0.7)
+    parser.add_argument("--cuda-graphs", action="store_true")
+    parser.add_argument("--output", type=Path, default=Path("../results/week02/modules_fp16.json"))
+    args = parser.parse_args()
+    if min(args.input_tokens, args.output_tokens, args.warmup) < 1:
+        parser.error("token counts and warmup must be positive")
+    if args.input_tokens + args.output_tokens > args.max_model_len:
+        parser.error("input + output exceeds max-model-len")
+    if args.cuda_graphs:
+        parser.error("module NVTX hooks require eager mode; drop --cuda-graphs")
+
+    os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
+    import torch
+    import vllm
+    from vllm import LLM, SamplingParams
+
+    llm = LLM(
+        model=args.model,
+        dtype="half",
+        tensor_parallel_size=1,
+        max_model_len=args.max_model_len,
+        gpu_memory_utilization=args.gpu_memory_utilization,
+        enforce_eager=True,
+        enable_prefix_caching=False,
+        enable_chunked_prefill=False,
+    )
+    tokenizer = llm.get_tokenizer()
+    prompt_ids = build_prompt_ids(tokenizer, args.input_tokens)
+    params = SamplingParams(
+        temperature=0, max_tokens=args.output_tokens, ignore_eos=True
+    )
+    prompt = {"prompt_token_ids": prompt_ids}
+    for _ in range(args.warmup):
+        llm.generate([prompt], params, use_tqdm=False)
+    torch.cuda.synchronize()
+
+    labels, hooks = instrument_modules(llm)
+    try:
+        torch.cuda.nvtx.range_push("measured_single_request")
+        torch.cuda.profiler.start()
+        start = time.perf_counter()
+        try:
+            result = llm.generate([prompt], params, use_tqdm=False)[0]
+            torch.cuda.synchronize()
+            elapsed = time.perf_counter() - start
+        finally:
+            torch.cuda.profiler.stop()
+            torch.cuda.nvtx.range_pop()
+    finally:
+        for hook in hooks:
+            hook.remove()
+
+    output = result.outputs[0]
+    report = {
+        "schema": "week02.modules.v1",
+        "model": args.model,
+        "gpu": torch.cuda.get_device_name(),
+        "torch_version": torch.__version__,
+        "vllm_version": vllm.__version__,
+        "cuda_version": torch.version.cuda,
+        "input_tokens": len(result.prompt_token_ids),
+        "output_tokens": len(output.token_ids),
+        "warmup_requests": args.warmup,
+        "enforce_eager": True,
+        "prefix_caching": False,
+        "chunked_prefill": False,
+        "module_labels": dict(sorted(labels.items())),
+        "elapsed_seconds": elapsed,
+        "note": (
+            "Profiler capture can distort timing; use week01 baselines for "
+            "latency. NVTX labels aggregate across layers by module suffix."
+        ),
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
