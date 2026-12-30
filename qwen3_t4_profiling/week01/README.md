@@ -27,7 +27,7 @@ cd qwen3_t4_profiling/week01
 bash run_week01.sh test
 
 # 1. 记录环境清单（先确认无其他 GPU 负载）
-bash run_week01.sh env
+bash run_week01.sh env --attention-backend TRITON_ATTN
 
 # 2. 离线无 profiler 基线：FP16, batch=1, 输入 256, 输出 128, 预热 3 轮 + 20 轮
 bash run_week01.sh offline
@@ -42,7 +42,7 @@ bash run_week01.sh online
 
 ## 交付物清单
 
-- [ ] 环境清单：`results/week01/env.json`（含 GPU/驱动/CUDA/torch/vLLM 版本、模型 revision、量化配置；attention backend 从 vLLM 启动日志补记）
+- [ ] 环境清单：`results/week01/env.json`（含 GPU/驱动/CUDA/torch/vLLM 版本、模型 revision、量化配置；attention backend = TRITON_ATTN（T4 计算能力 7.5，FA2 不可用；启动日志补记））
 - [ ] 离线基线脚本：`benchmark_offline.py`，输出 `offline_fp16_b1.json` + `.csv`（逐轮原始数据）
 - [ ] 在线 streaming 脚本：`benchmark_online.py`，输出 `online_fp16_c1.json` + `.csv`
 - [ ] 测量口径说明：`MEASUREMENT_SPEC.md`

@@ -116,6 +116,11 @@ def model_manifest(repo_id):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", nargs="*", default=DEFAULT_MODELS)
+    parser.add_argument(
+        "--attention-backend",
+        default=None,
+        help="attention backend printed in vLLM startup log, e.g. TRITON_ATTN",
+    )
     parser.add_argument("--output", type=Path, default=Path("results/week01/env.json"))
     args = parser.parse_args(argv)
 
@@ -137,9 +142,11 @@ def main(argv=None):
         "nsys_version": run_command(["nsys", "--version"]),
         "ncu_version": run_command(["ncu", "--version"]),
         "nvcc_version": run_command(["nvcc", "--version"]),
+        "attention_backend": args.attention_backend,
         "models": [model_manifest(m) for m in args.models],
         "notes": [
-            "Attention backend: check vLLM startup logs; vLLM prints the selected backend.",
+            "Attention backend: pass --attention-backend from the vLLM startup log "
+            "(T4, compute capability 7.5: FA2 unavailable, observed TRITON_ATTN).",
             "Record which checkpoint/revision and quantization_config are actually loaded.",
         ],
     }
