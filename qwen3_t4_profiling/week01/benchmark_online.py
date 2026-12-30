@@ -5,12 +5,12 @@ throughput. Uses only the standard library plus transformers (for building the
 fixed-token prompt).
 
 Start the server separately, e.g.:
-    vllm serve Qwen/Qwen3-1.7B --dtype half --max-model-len 1024 \
+    vllm serve Qwen/Qwen3-1.7B --dtype half --max-model-len 1024 --port 9000 \
         --gpu-memory-utilization 0.7 --enforce-eager \
         --no-enable-prefix-caching --no-enable-chunked-prefill
 
 Then:
-    python benchmark_online.py --base-url http://127.0.0.1:8000 \
+    python benchmark_online.py --base-url http://127.0.0.1:9000 \
         --model Qwen/Qwen3-1.7B --input-tokens 256 --output-tokens 128 \
         --concurrency 1 --rounds 20 \
         --output ../results/week01/online_fp16_c1.json \
@@ -129,7 +129,7 @@ def run_worker(worker_id, base_url, model, prompt_ids, args, barrier, results):
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base-url", default="http://127.0.0.1:8000")
+    parser.add_argument("--base-url", default="http://127.0.0.1:9000")
     parser.add_argument("--model", default="Qwen/Qwen3-1.7B")
     parser.add_argument(
         "--tokenizer",

@@ -32,7 +32,7 @@ case "$mode" in
   online)
     # Requires a separately started vLLM server; see benchmark_online.py header.
     "$python_bin" benchmark_online.py \
-      --base-url "${VLLM_BASE_URL:-http://127.0.0.1:8000}" \
+      --base-url "${VLLM_BASE_URL:-http://127.0.0.1:9000}" \
       --model "$model_fp16" \
       --input-tokens 256 \
       --output-tokens 128 \
