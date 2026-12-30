@@ -5,3 +5,6 @@
 # Python caches
 __pycache__/
 *.py[cod]
+
+# Profiling exports
+*.sqlite
