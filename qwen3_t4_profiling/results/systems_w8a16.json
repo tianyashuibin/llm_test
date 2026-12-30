@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen3-1.7B-GPTQ-Int8",
+  "gpu": "Tesla T4",
+  "torch_version": "2.13.0+cu130",
+  "vllm_version": "0.32.0",
+  "cuda_version": "13.0",
+  "input_tokens": 256,
+  "output_tokens": 32,
+  "warmup_requests": 3,
+  "enforce_eager": true,
+  "prefix_caching": false,
+  "chunked_prefill": false,
+  "elapsed_seconds": 1.4520507240085863,
+  "output_tokens_per_second_including_prefill": 22.03779762711015,
+  "text": "在大语言模型的推理过程中，**prefill** 和 **decode** 是两个关键阶段，它们分别负责模型在输入序列上的处理和输出",
+  "note": "Profiler replay/tracing can distort timing; use baseline for latency. Forced output length is not a quality evaluation."
+}

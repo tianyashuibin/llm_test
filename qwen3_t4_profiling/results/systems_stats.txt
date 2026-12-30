@@ -1,0 +1,72 @@
+Generating SQLite file results/single_request.sqlite from results/single_request.nsys-rep
+Processing [results/single_request.sqlite] with [/opt/nvidia/nsight-systems/2025.3.2/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  ----------------------------------------------------------------------------------------------------
+     66.4        339625695       2636  128841.3   68030.0     35231   2466987     262314.0  std::enable_if<!T7, void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, (b…
+     16.8         85698332        868   98730.8   98622.0     97854    102270        536.6  std::enable_if<!T7, void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, (b…
+      8.3         42273179        896   47179.9   32832.0     32287    543573      76644.8  kernel_unified_attention                                                                            
+      2.0         10214150         28  364791.1  357096.0    355289    383447      12164.4  turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn                                                      
+      1.8          9187895         56  164069.6  163596.5     80862    248282      78966.2  turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn                                                      
+      1.0          5053710       1792    2820.2    2592.0      2527      8928        963.4  std::enable_if<T2>(int)0&&vllm::_typeConvert<T1>::exists, void>::type vllm::fused_add_rms_norm_kern…
+      0.9          4565834       1792    2547.9    2272.0      2112     14624       1564.7  void vllm::rms_norm_kernel<c10::Half, (int)8, (int)3, (bool)1>(T1 *, const T1 *, long, long, long, …
+      0.7          3589068        896    4005.7    2976.0      2912     34048       5311.3  void vllm::act_and_mul_kernel<c10::Half, __half2, &vllm::silu_kernel<c10::Half>, &vllm::packed_silu…
+      0.7          3387447         28  120980.3  117165.5    116062    132125       6505.3  turing_fp16_s1688gemm_fp16_128x256_ldg8_f2f_stages_32x1_tn                                          
+      0.5          2503864        896    2794.5    2496.0      2432     11391       1377.8  void vllm::rotary_embedding_kernel<c10::Half, c10::Half, (bool)1>(const long *, T1 *, T1 *, const T…
+      0.4          2092153        868    2410.3    2368.0      2303      3328        180.1  reduce_segments                                                                                     
+      0.3          1616701        896    1804.4    1504.0      1440     10944       1498.4  reshape_and_cache_kernel_flash                                                                      
+      0.0           190557         32    5954.9    5856.0      5760      7680        368.4  void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::ArgMaxOps<…
+      0.0           175612         32    5487.9    5376.0      5312      7103        353.0  void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void …
+      0.0           174844         32    5463.9    5440.0      4352      6720        559.5  _gumbel_sample_kernel                                                                               
+      0.0           115325         32    3603.9    3552.0      3328      4480        204.2  _gather_block_tables_kernel                                                                         
+      0.0           113277         32    3539.9    3488.0      3168      4576        279.0  _post_update_kernel                                                                                 
+      0.0           104543         32    3267.0    3200.0      3168      4320        228.4  _compute_slot_mappings_kernel                                                                       
+      0.0            95678         32    2989.9    2912.0      2879      3872        198.1  _get_num_sampled_and_rejected_kernel                                                                
+      0.0            95104         32    2972.0    2912.0      2784      4192        271.6  void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void …
+      0.0            93244         32    2913.9    2896.0      2720      3840        209.6  void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void …
+      0.0            91454         32    2857.9    2816.0      2592      3648        173.9  _combine_sampled_and_draft_tokens_kernel                                                            
+      0.0            81407         32    2544.0    2400.0      2368      5056        490.7  void vllm::rms_norm_kernel<c10::Half, (int)8, (int)2, (bool)1>(T1 *, const T1 *, long, long, long, …
+      0.0            75934         31    2449.5    2400.0      2336      3200        167.3  void at::native::<unnamed>::indexSelectSmallIndex<c10::Half, long, unsigned int, (int)2, (int)2, (i…
+      0.0            73023         64    1141.0    1120.0      1056      1567         91.5  void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<cha…
+      0.0            69120         32    2160.0    2096.0      2016      3072        213.2  void at::native::_scatter_gather_elementwise_kernel<(int)128, (int)8, void at::native::_cuda_scatte…
+      0.0            64060         32    2001.9    2048.0      1760      2592        186.8  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIterator…
+      0.0            48544         32    1517.0    1472.0      1440      2112        126.1  _prepare_pos_seq_lens_kernel                                                                        
+      0.0            38334         32    1197.9    1184.0      1151      1632         94.8  void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<bool>, std::array<ch…
+      0.0            35327         32    1104.0    1088.0      1055      1504         85.7  void <unnamed>::elementwise_kernel_with_index<int, at::native::arange_cuda_out(const c10::Scalar &,…
+      0.0            20704          6    3450.7    3328.0      3136      3968        320.3  _apply_write_kernel                                                                                 
+      0.0             3680          1    3680.0    3680.0      3680      3680          0.0  _prepare_prefill_inputs_kernel                                                                      
+      0.0             3648          1    3648.0    3648.0      3648      3648          0.0  void at::native::vectorized_gather_kernel<(int)16, long>(char *, char *, T2 *, int, long, long, lon…
+
+Processing [results/single_request.sqlite] with [/opt/nvidia/nsight-systems/2025.3.2/host-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)           Operation          
+ --------  ---------------  -----  --------  --------  --------  --------  -----------  ----------------------------
+     42.1            77789     69    1127.4    1280.0       352      1536        322.1  [CUDA memcpy Host-to-Device]
+     35.0            64669     64    1010.5     896.0       480      1568        239.5  [CUDA memcpy Device-to-Host]
+     22.9            42400     56     757.1     736.0       352      1056         91.6  [CUDA memset]               
+
+Processing [results/single_request.sqlite] with [/opt/nvidia/nsight-systems/2025.3.2/host-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)               Name              
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  -------------------------------
+     69.4         84816780       9376    9046.2    8589.5      6335     33987       1924.6  cudaLaunchKernel               
+     24.2         29599657       2891   10238.6   11244.0      5743     30252       2926.6  cuLaunchKernelEx               
+      1.4          1739717       9376     185.6     169.0       116     18717        198.2  cuKernelGetName                
+      1.3          1595347         32   49854.6    5774.5      5435   1411132     248405.4  cudaEventSynchronize           
+      1.2          1485924        133   11172.4   12145.0      5197     28448       3833.9  cudaMemcpyAsync                
+      0.5           665608          1  665608.0  665608.0    665608    665608          0.0  cudaDeviceSynchronize          
+      0.5           607877        197    3085.7    3055.0       807     13726       1652.9  cudaEventRecordWithFlags_v11010
+      0.5           597401        196    3048.0    2965.5       917      8765       1430.1  cudaEventQuery                 
+      0.4           468537         56    8366.7    8545.0      6484     18412       1936.6  cudaMemsetAsync                
+      0.2           242509        362     669.9     473.0       337      3828        362.0  cudaStreamIsCapturing_v10000   
+      0.1           132282         64    2066.9    2243.0      1157      3914        740.5  cudaEventCreateWithFlags       
+      0.1            98583         32    3080.7    2811.0      2582      4331        541.2  cudaStreamWaitEvent            
+      0.1            92865         64    1451.0    1416.0      1082      2096        216.5  cudaEventDestroy               
+      0.0             3538          1    3538.0    3538.0      3538      3538          0.0  cuProfilerStart                
+
