@@ -19,6 +19,6 @@
     "self_attn.o_proj": 28,
     "self_attn.qkv_proj": 28
   },
-  "elapsed_seconds": 4.294791745021939,
+  "elapsed_seconds": 4.240828637033701,
   "note": "Profiler capture can distort timing; use week01 baselines for latency. NVTX labels aggregate across layers by module suffix."
 }
