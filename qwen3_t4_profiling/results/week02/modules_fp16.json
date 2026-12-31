@@ -11,7 +11,14 @@
   "enforce_eager": true,
   "prefix_caching": false,
   "chunked_prefill": false,
-  "module_labels": {},
-  "elapsed_seconds": 3.8164802989922464,
+  "module_labels": {
+    "embed_tokens": 1,
+    "lm_head": 1,
+    "mlp.down_proj": 28,
+    "mlp.gate_up_proj": 28,
+    "self_attn.o_proj": 28,
+    "self_attn.qkv_proj": 28
+  },
+  "elapsed_seconds": 4.286835415288806,
   "note": "Profiler capture can distort timing; use week01 baselines for latency. NVTX labels aggregate across layers by module suffix."
 }
