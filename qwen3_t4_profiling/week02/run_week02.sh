@@ -35,6 +35,7 @@ case "$mode" in
     "$python_bin" bandwidth_model.py \
       --context-len 256 \
       --measured-json ../results/week01/online_fp16_c1.json \
+      --timeline-json "${out_dir}/timeline_fp16.json" \
       --output "${out_dir}/bandwidth_model.json" "$@"
     ;;
   all)

@@ -90,6 +90,7 @@ def model_counts(config, context_len, bytes_per_param=2):
         "per_layer_params": per_layer,
         "linear_params": linear_params,
         "lm_head_params": lm_head_params,
+        "lm_head_bytes": lm_head_params * bytes_per_param,
         "weight_params_read": weight_params_read,
         "weight_bytes": weight_bytes,
         "embed_lookup_bytes": embed_lookup_bytes,
@@ -113,6 +114,8 @@ def estimate(config, context_len, peak_bw_gbs, peak_tflops, bytes_per_param=2):
             "t_memory_lower_bound_s": t_mem,
             "t_compute_lower_bound_s": t_compute,
             "t_lower_bound_s": max(t_mem, t_compute),
+            "lm_head_memory_lower_bound_s": counts["lm_head_bytes"]
+            / (peak_bw_gbs * 1e9),
             "bound": "memory" if t_mem >= t_compute else "compute",
         }
     )
@@ -127,6 +130,40 @@ def compare_with_measurement(counts, measured_tpot_s):
             counts["effective_bw_gbs"] / counts["peak_bw_gbs"] * 100.0
         )
         counts["tpot_over_lower_bound"] = measured_tpot_s / counts["t_lower_bound_s"]
+    return counts
+
+
+def compare_lm_head_timing(counts, timeline_summary, output_tokens):
+    """Attach measured lm_head GEMV time from the nsys timeline summary.
+
+    timeline_summary is the JSON written by nsys_timeline.py; its lm_head row
+    totals kernel time over one measured request of output_tokens tokens.
+    """
+    if not output_tokens or output_tokens <= 0:
+        return counts
+    rows = timeline_summary.get("by_nvtx_range", [])
+    row = next((r for r in rows if r.get("nvtx_range") == "lm_head"), None)
+    if row is None:
+        return counts
+
+    total_s = row["total_ms"] / 1000.0
+    per_token_s = total_s / output_tokens
+    lower_bound_s = counts["lm_head_memory_lower_bound_s"]
+    counts["lm_head_measured_calls"] = row.get("count")
+    counts["lm_head_measured_total_s"] = total_s
+    counts["lm_head_measured_per_token_s"] = per_token_s
+    counts["lm_head_over_lower_bound"] = per_token_s / lower_bound_s
+    counts["lm_head_effective_bw_gbs"] = counts["lm_head_bytes"] / per_token_s / 1e9
+    counts["lm_head_effective_bw_pct_of_peak"] = (
+        counts["lm_head_effective_bw_gbs"] / counts["peak_bw_gbs"] * 100.0
+    )
+    if "measured_tpot_s" in counts:
+        counts["lm_head_pct_of_measured_tpot"] = (
+            per_token_s / counts["measured_tpot_s"] * 100.0
+        )
+        counts["measured_non_lm_head_tpot_s"] = (
+            counts["measured_tpot_s"] - per_token_s
+        )
     return counts
 
 
@@ -149,6 +186,18 @@ def parse_args(argv=None):
         help="week01 online JSON; reads summary.tpot_seconds.median",
     )
     parser.add_argument(
+        "--timeline-json",
+        type=Path,
+        default=None,
+        help="nsys_timeline.py summary JSON; adds measured lm_head GEMV time",
+    )
+    parser.add_argument(
+        "--output-tokens",
+        type=int,
+        default=128,
+        help="output tokens in the profiled request (for per-token lm_head time)",
+    )
+    parser.add_argument(
         "--output", type=Path, default=Path("../results/week02/bandwidth_model.json")
     )
     args = parser.parse_args(argv)
@@ -158,6 +207,8 @@ def parse_args(argv=None):
         parser.error("throughput limits must be positive")
     if args.measured_tpot is not None and args.measured_tpot <= 0:
         parser.error("--measured-tpot must be positive")
+    if args.output_tokens <= 0:
+        parser.error("--output-tokens must be positive")
     return args
 
 
@@ -173,6 +224,9 @@ def main(argv=None):
     )
     if measured is not None:
         counts = compare_with_measurement(counts, measured)
+    if args.timeline_json is not None:
+        timeline = json.loads(args.timeline_json.read_text(encoding="utf-8"))
+        counts = compare_lm_head_timing(counts, timeline, args.output_tokens)
     report = {"schema": "week02.bandwidth_model.v1", "config": config, "estimate": counts}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
