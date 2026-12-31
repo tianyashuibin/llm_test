@@ -63,6 +63,52 @@ def profiled_module_types():
     return tuple(types)
 
 
+class _MethodPatch:
+    """Monkey-patch a bound entry point (e.g. lm_head.compute_logits).
+
+    vLLM V1 calls lm_head.compute_logits() directly, which bypasses
+    nn.Module.__call__, so forward hooks never fire for the lm_head GEMV.
+    remove() restores the original lookup.
+    """
+
+    def __init__(self, module, name):
+        self._module = module
+        self._name = name
+        self._had_instance_attr = name in module.__dict__
+        self._original = getattr(module, name)
+
+    def remove(self):
+        if self._had_instance_attr:
+            setattr(self._module, self._name, self._original)
+        else:
+            self._module.__dict__.pop(self._name, None)
+
+
+def _patch_lm_head(model, torch, label="lm_head"):
+    """Wrap lm_head.compute_logits (or forward) in an NVTX range.
+
+    Returns (patch_handle, count) or (None, 0) if lm_head is not found.
+    """
+    try:
+        lm_head = model.get_submodule("lm_head")
+    except AttributeError:
+        return None, 0
+
+    method = "compute_logits" if hasattr(lm_head, "compute_logits") else "forward"
+    original = getattr(lm_head, method)
+
+    def wrapped(*args, **kwargs):
+        torch.cuda.nvtx.range_push(label)
+        try:
+            return original(*args, **kwargs)
+        finally:
+            torch.cuda.nvtx.range_pop()
+
+    patch = _MethodPatch(lm_head, method)
+    setattr(lm_head, method, wrapped)
+    return patch, 1
+
+
 def instrument_modules(llm):
     """Attach NVTX push/pop hooks to linear/embedding modules."""
     import torch
@@ -70,7 +116,11 @@ def instrument_modules(llm):
     module_types = profiled_module_types()
     labels = {}
     hooks = []
-    for name, module in llm.llm_engine.model_executor.driver_worker.model_runner.model.named_modules():
+    model = llm.llm_engine.model_executor.driver_worker.model_runner.model
+    for name, module in model.named_modules():
+        if name == "lm_head":
+            # Handled below via a compute_logits patch, not forward hooks.
+            continue
         if not isinstance(module, module_types):
             continue
         label = module_label(name)
@@ -84,6 +134,11 @@ def instrument_modules(llm):
         hooks.append(module.register_forward_pre_hook(pre_hook))
         hooks.append(module.register_forward_hook(post_hook))
         labels[label] = labels.get(label, 0) + 1
+
+    lm_patch, lm_count = _patch_lm_head(model, torch)
+    if lm_patch is not None:
+        hooks.append(lm_patch)
+        labels["lm_head"] = labels.get("lm_head", 0) + lm_count
     return labels, hooks
 
 
