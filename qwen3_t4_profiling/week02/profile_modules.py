@@ -85,7 +85,13 @@ class _MethodPatch:
 
 
 def _patch_lm_head(model, torch, label="lm_head"):
-    """Wrap lm_head.compute_logits (or forward) in an NVTX range.
+    """Wrap the lm_head logits GEMV entry point in an NVTX range.
+
+    The logits path bypasses nn.Module.__call__ (no forward hooks), and in
+    some vLLM versions it also bypasses compute_logits by calling
+    quant_method.apply directly. Patch quant_method.apply when available so
+    the range covers the GEMV regardless of which wrapper invokes it; fall
+    back to compute_logits / forward otherwise.
 
     Returns (patch_handle, count) or (None, 0) if lm_head is not found.
     """
@@ -94,8 +100,12 @@ def _patch_lm_head(model, torch, label="lm_head"):
     except AttributeError:
         return None, 0
 
+    target = lm_head
     method = "compute_logits" if hasattr(lm_head, "compute_logits") else "forward"
-    original = getattr(lm_head, method)
+    quant_method = getattr(lm_head, "quant_method", None)
+    if quant_method is not None and hasattr(quant_method, "apply"):
+        target, method = quant_method, "apply"
+    original = getattr(target, method)
 
     def wrapped(*args, **kwargs):
         torch.cuda.nvtx.range_push(label)
@@ -104,8 +114,8 @@ def _patch_lm_head(model, torch, label="lm_head"):
         finally:
             torch.cuda.nvtx.range_pop()
 
-    patch = _MethodPatch(lm_head, method)
-    setattr(lm_head, method, wrapped)
+    patch = _MethodPatch(target, method)
+    setattr(target, method, wrapped)
     return patch, 1
 
 
