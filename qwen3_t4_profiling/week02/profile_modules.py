@@ -41,15 +41,37 @@ def module_label(name):
     return name
 
 
-def instrument_modules(llm):
-    """Attach NVTX push/pop hooks to Linear/Embedding modules."""
-    import torch
+def profiled_module_types():
+    """Return module classes to instrument.
+
+    vLLM replaces nn.Linear / nn.Embedding with its own parallel layers
+    (LinearBase subclasses, VocabParallelEmbedding), so plain isinstance
+    checks against nn.Linear find nothing. Include both families.
+    """
     from torch import nn
 
+    types = [nn.Linear, nn.Embedding]
+    try:
+        from vllm.model_executor.layers.linear import LinearBase
+        from vllm.model_executor.layers.vocab_parallel_embedding import (
+            VocabParallelEmbedding,
+        )
+    except ImportError:
+        pass
+    else:
+        types.extend([LinearBase, VocabParallelEmbedding])
+    return tuple(types)
+
+
+def instrument_modules(llm):
+    """Attach NVTX push/pop hooks to linear/embedding modules."""
+    import torch
+
+    module_types = profiled_module_types()
     labels = {}
     hooks = []
     for name, module in llm.llm_engine.model_executor.driver_worker.model_runner.model.named_modules():
-        if not isinstance(module, (nn.Linear, nn.Embedding)):
+        if not isinstance(module, module_types):
             continue
         label = module_label(name)
 
@@ -110,16 +132,18 @@ def main():
 
     labels, hooks = instrument_modules(llm)
     try:
-        torch.cuda.nvtx.range_push("measured_single_request")
+        # nsys only records between cudaProfilerStart and stop, so the NVTX
+        # range must be pushed after start() and popped before stop().
         torch.cuda.profiler.start()
+        torch.cuda.nvtx.range_push("measured_single_request")
         start = time.perf_counter()
         try:
             result = llm.generate([prompt], params, use_tqdm=False)[0]
             torch.cuda.synchronize()
             elapsed = time.perf_counter() - start
         finally:
-            torch.cuda.profiler.stop()
             torch.cuda.nvtx.range_pop()
+            torch.cuda.profiler.stop()
     finally:
         for hook in hooks:
             hook.remove()
